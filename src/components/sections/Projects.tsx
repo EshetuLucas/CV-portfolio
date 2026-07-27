@@ -16,7 +16,20 @@ function ProjectCard({
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
   const [hovered, setHovered] = useState(false);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
   const isClickable = Boolean(project.url);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    setTilt({
+      rx: (0.5 - py) * 8,
+      ry: (px - 0.5) * 8,
+      gx: px * 100,
+      gy: py * 100,
+    });
+  };
 
   const openProject = () => {
     if (!project.url) return;
@@ -34,7 +47,11 @@ function ProjectCard({
         ease: [0.22, 1, 0.36, 1],
       }}
       onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => {
+        setHovered(false);
+        setTilt({ rx: 0, ry: 0, gx: 50, gy: 50 });
+      }}
       onClick={isClickable ? openProject : undefined}
       onKeyDown={
         isClickable
@@ -60,10 +77,15 @@ function ProjectCard({
         background: hovered
           ? "rgba(79,142,247,0.04)"
           : "rgba(255,255,255,0.02)",
-        transform: hovered ? "translateY(-4px)" : "none",
-        transition: "all 0.3s cubic-bezier(0.22,1,0.36,1)",
+        transform: hovered
+          ? `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateY(-4px) scale(1.015)`
+          : "perspective(900px)",
+        transition: hovered
+          ? "border 0.3s ease, background 0.3s ease, box-shadow 0.3s ease, transform 0.08s linear"
+          : "all 0.4s cubic-bezier(0.22,1,0.36,1)",
+        willChange: "transform",
         boxShadow: hovered
-          ? "0 8px 40px rgba(79,142,247,0.1), 0 0 0 1px rgba(79,142,247,0.15)"
+          ? "0 20px 50px rgba(0,0,0,0.45), 0 8px 40px rgba(79,142,247,0.12), 0 0 0 1px rgba(79,142,247,0.15)"
           : "none",
         cursor: isClickable ? "pointer" : "default",
         height: "100%",
@@ -79,9 +101,9 @@ function ProjectCard({
             position: "absolute",
             inset: 0,
             borderRadius: "14px",
-            background:
-              "linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 50%)",
+            background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.08) 0%, transparent 55%)`,
             pointerEvents: "none",
+            zIndex: 2,
           }}
         />
       )}

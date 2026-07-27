@@ -205,7 +205,7 @@ export default function Hero() {
             }}
           >
             {personalInfo.tagline}
-            <br />5+ years building apps that ship to millions.
+            <br />6+ years building apps that ship to millions.
           </motion.p>
 
           {/* CTA buttons */}
@@ -353,26 +353,40 @@ export default function Hero() {
           <motion.div
             style={{
               position: "relative",
-              width: 560,
-              height: 900,
+              width: 500,
+              height: 620,
               y: phoneY,
               rotate: phoneRotate,
               scale: phoneScale,
             }}
           >
+            {/* Soft glow disc behind the portrait */}
+            <div
+              aria-hidden
+              style={{
+                position: "absolute",
+                inset: "6% 6% 12%",
+                borderRadius: "50%",
+                background:
+                  "radial-gradient(circle, rgba(79,142,247,0.20) 0%, rgba(139,92,246,0.10) 42%, transparent 72%)",
+                filter: "blur(34px)",
+                pointerEvents: "none",
+              }}
+            />
             <motion.div
               animate={{ y: [0, -14, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
               style={{ position: "relative", width: "100%", height: "100%" }}
             >
               <Image
-                src="/hero-phone.png"
-                alt="App showcase on iPhone"
+                src="/hero-photo-cutout.png"
+                alt="Eshetu Lukas — Senior Mobile Engineer"
                 fill
-                sizes="560px"
+                sizes="500px"
                 style={{
                   objectFit: "contain",
-                  filter: "drop-shadow(0 20px 60px rgba(79,142,247,0.25))",
+                  objectPosition: "center bottom",
+                  filter: "drop-shadow(0 24px 50px rgba(0,0,0,0.55))",
                 }}
                 priority
               />

@@ -5,7 +5,7 @@ import { motion, useInView } from "framer-motion";
 import { personalInfo } from "@/lib/data";
 
 const stats = [
-  { value: "5+", label: "Years Experience" },
+  { value: "6+", label: "Years Experience" },
   { value: "15+", label: "Apps Shipped" },
   { value: "80%", label: "Satisfaction Boost" },
   { value: "40%", label: "Efficiency Gains" },
@@ -89,7 +89,7 @@ export default function About() {
               <span style={{ color: "#f0f0f8", fontWeight: 500 }}>
                 Senior Mobile Engineer
               </span>{" "}
-              with 5+ years of hands-on experience crafting high-quality
+              with 6+ years of hands-on experience crafting high-quality
               applications for iOS, Android, and cross-platform using Flutter.
             </p>
             <p
