@@ -10,6 +10,7 @@ import Image from "next/image";
 import { projects, showcase } from "@/lib/data";
 
 const CHANGE_EVERY = 6500;
+const VIDEO_FOR = 16000; // a video needs longer; next time round it carries on
 
 type Scene = { show: (i: number) => void; stop: () => void };
 
@@ -29,7 +30,7 @@ export default function AppShowcase() {
     import("./scene")
       .then(async ({ startShowcase }) => {
         if (gone || !canvas.current) return;
-        const s = startShowcase(canvas.current, showcase.map((a) => a.screens), calm);
+        const s = startShowcase(canvas.current, showcase, calm);
         scene.current = s;
         await s.ready;
         if (!gone) setState("on");
@@ -52,11 +53,14 @@ export default function AppShowcase() {
 
   useEffect(() => {
     if (!touring || held || state === "loading") return;
-    const id = setInterval(() => {
-      if (!document.hidden) setActive((i) => (i + 1) % showcase.length);
-    }, CHANGE_EVERY);
+    const id = setInterval(
+      () => {
+        if (!document.hidden) setActive((i) => (i + 1) % showcase.length);
+      },
+      showcase[active].video && state === "on" ? VIDEO_FOR : CHANGE_EVERY
+    );
     return () => clearInterval(id);
-  }, [touring, held, state]);
+  }, [touring, held, state, active]);
 
   const app = showcase[active];
   const url = projects.find((p) => p.name === app.name)?.url;

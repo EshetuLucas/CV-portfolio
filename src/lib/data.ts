@@ -326,13 +326,15 @@ export const projects: Project[] = [
 // ─── App showcase ─────────────────────────────────────────────────────────────
 // The phones in the hero. Names match `projects`, which supplies the links.
 // Screens are 600 x 1316 pictures in public/showcase, from each app's own artwork.
+// A `video` (same size, silent) plays on the front phone in their place.
 
-export const showcase: { name: string; line: string; color: string; screens: string[] }[] = [
+export const showcase: { name: string; line: string; color: string; screens: string[]; video?: string }[] = [
   {
     name: "Weloop",
     line: "Live streams, video loops and chat",
     color: "#22c55e",
     screens: ["/showcase/weloop-1.webp", "/showcase/weloop-2.webp", "/showcase/weloop-3.webp"],
+    video: "/showcase/weloop.mp4",
   },
   {
     name: "Bnbit",

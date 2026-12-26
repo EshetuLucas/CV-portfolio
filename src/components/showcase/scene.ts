@@ -55,6 +55,7 @@ function makeLivePhone(env: THREE.Texture, anisotropy: number) {
   let wait = 0;
   let slide = 0; // 0 when still, otherwise how far the next screen has come
   let drawn = "";
+  let video: HTMLVideoElement | null = null;
 
   const paint = () => {
     const from = images[at % images.length];
@@ -70,14 +71,26 @@ function makeLivePhone(env: THREE.Texture, anisotropy: number) {
 
   return {
     group: phone.group,
-    show(next: HTMLImageElement[], start: number) {
+    show(next: HTMLImageElement[], start: number, film: HTMLVideoElement | null = null) {
       images = next;
+      video = film;
+      drawn = "";
       at = start;
       wait = 0;
       slide = 0;
       paint();
     },
     update(dt: number) {
+      // Until the video plays, or if the browser won't play it, the screens do.
+      if (video && !video.paused && video.readyState >= 2) {
+        const key = `video|${video.currentTime}`;
+        if (key !== drawn) {
+          drawn = key;
+          ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+          map.needsUpdate = true;
+        }
+        return;
+      }
       if (images.length < 2) return;
       if (slide > 0) {
         slide += dt / SLIDE_TIME;
@@ -102,7 +115,7 @@ const loadImage = async (src: string) => {
   return image;
 };
 
-export function startShowcase(canvas: HTMLCanvasElement, apps: string[][], calm: boolean) {
+export function startShowcase(canvas: HTMLCanvasElement, apps: { screens: string[]; video?: string }[], calm: boolean) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene();
@@ -122,7 +135,7 @@ export function startShowcase(canvas: HTMLCanvasElement, apps: string[][], calm:
   const load = (i: number) => {
     let p = cache.get(i);
     if (!p) {
-      p = Promise.all(apps[i].map(loadImage));
+      p = Promise.all(apps[i].screens.map(loadImage));
       p.catch(() => cache.delete(i));
       cache.set(i, p);
     }
@@ -130,6 +143,7 @@ export function startShowcase(canvas: HTMLCanvasElement, apps: string[][], calm:
   };
 
   let stopped = false;
+  let near = true;
   let wanted = 0;
   let pending: HTMLImageElement[] | null = null;
   let spin = 0;
@@ -139,8 +153,34 @@ export function startShowcase(canvas: HTMLCanvasElement, apps: string[][], calm:
   const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
   const drag = { on: false, x: 0, turn: 0 };
 
+  const films = new Map<string, HTMLVideoElement>();
+  let film: HTMLVideoElement | null = null;
+  const filmOf = (i: number) => {
+    const src = apps[i].video;
+    if (!src || calm) return null;
+    let v = films.get(src);
+    if (!v) {
+      v = document.createElement("video");
+      v.muted = true;
+      v.loop = true;
+      v.playsInline = true;
+      v.src = src;
+      films.set(src, v);
+    }
+    return v;
+  };
+  /** Plays only the video on show, and only while it can be seen. */
+  const playFilm = () => {
+    films.forEach((v) => {
+      if (v !== film || stopped || !near || document.hidden) v.pause();
+      else v.play().catch(() => {});
+    });
+  };
+
   const put = (images: HTMLImageElement[]) => {
-    front.show(images, 0);
+    film = filmOf(wanted);
+    playFilm();
+    front.show(images, 0, film);
     back.show(images, images.length > 1 ? 1 : 0);
     back.group.visible = images.length > 1;
   };
@@ -195,7 +235,6 @@ export function startShowcase(canvas: HTMLCanvasElement, apps: string[][], calm:
   // Only draw while the phones can be seen.
   let frame = 0;
   let last = 0;
-  let near = true;
   const loop = (time: number) => {
     frame = requestAnimationFrame(loop);
     draw(Math.min((time - last) / 1000, 0.05));
@@ -203,6 +242,7 @@ export function startShowcase(canvas: HTMLCanvasElement, apps: string[][], calm:
   };
   const run = () => {
     cancelAnimationFrame(frame);
+    playFilm();
     if (stopped || !near || document.hidden) return;
     last = performance.now();
     frame = requestAnimationFrame(loop);
@@ -259,6 +299,12 @@ export function startShowcase(canvas: HTMLCanvasElement, apps: string[][], calm:
     stop() {
       stopped = true;
       cancelAnimationFrame(frame);
+      films.forEach((v) => {
+        v.pause();
+        v.removeAttribute("src");
+        v.load();
+      });
+      films.clear();
       watch.disconnect();
       seen.disconnect();
       canvas.removeEventListener("pointerdown", onDown);
