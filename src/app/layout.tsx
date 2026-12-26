@@ -17,10 +17,10 @@ const mono = JetBrains_Mono({
 
 // ─── SEO Metadata ─────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
-  metadataBase: new URL("https://eshetulukas.dev"),
+  metadataBase: new URL("https://eshetulucas.netlify.app"),
   title: "Eshetu Lukas · Senior Mobile Engineer",
   description:
-    "Senior Mobile Engineer with 6+ years of experience building high-quality iOS, Android, and Flutter applications. Available for remote opportunities worldwide.",
+    "Senior Mobile Engineer with 7+ years of experience building high-quality iOS, Android, and Flutter applications. Available for remote opportunities worldwide.",
   keywords: [
     "Flutter",
     "Dart",
@@ -38,11 +38,11 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://eshetulukas.dev",
+    url: "https://eshetulucas.netlify.app",
     siteName: "Eshetu Lukas Portfolio",
     title: "Eshetu Lukas · Senior Mobile Engineer",
     description:
-      "Senior Mobile Engineer with 6+ years crafting premium iOS, Android & Flutter apps. Expert in Flutter/Dart, Firebase, and cloud architecture.",
+      "Senior Mobile Engineer with 7+ years crafting premium iOS, Android & Flutter apps. Expert in Flutter/Dart, Firebase, and cloud architecture.",
     images: [
       {
         url: "/og-image.png",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Eshetu Lukas · Senior Mobile Engineer",
     description:
-      "Senior Mobile Engineer · Flutter · iOS · Android · 6+ years experience",
+      "Senior Mobile Engineer · Flutter · iOS · Android · 7+ years experience",
     images: ["/og-image.png"],
   },
   robots: {
@@ -105,8 +105,8 @@ export default function RootLayout({
               name: "Eshetu Lukas",
               jobTitle: "Senior Mobile Engineer",
               description:
-                "Senior Mobile Engineer specializing in Flutter, iOS, and Android development with 6+ years of experience.",
-              url: "https://eshetulukas.dev",
+                "Senior Mobile Engineer specializing in Flutter, iOS, and Android development with 7+ years of experience.",
+              url: "https://eshetulucas.netlify.app",
               sameAs: ["https://linkedin.com/in/eshetu-lukas-83a677192"],
               knowsAbout: [
                 "Flutter",

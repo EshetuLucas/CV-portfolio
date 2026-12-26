@@ -205,7 +205,7 @@ export default function Hero() {
             }}
           >
             {personalInfo.tagline}
-            <br />6+ years building apps that ship to millions.
+            <br />7+ years building apps that ship to millions.
           </motion.p>
 
           {/* CTA buttons */}

@@ -104,7 +104,6 @@ export default function Navbar() {
             {/* Desktop nav */}
             <ul
               style={{
-                display: "flex",
                 gap: "2rem",
                 listStyle: "none",
                 margin: 0,
@@ -166,7 +165,7 @@ export default function Navbar() {
 
             {/* Mobile hamburger */}
             <button
-              className="md:hidden"
+              className="flex md:hidden"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Toggle menu"
               style={{
@@ -174,7 +173,6 @@ export default function Navbar() {
                 border: "none",
                 cursor: "pointer",
                 padding: "4px",
-                display: "flex",
                 flexDirection: "column",
                 gap: "5px",
               }}
@@ -191,9 +189,9 @@ export default function Navbar() {
                     transform:
                       menuOpen
                         ? i === 0
-                          ? "rotate(45deg) translateY(9px)"
+                          ? "translateY(6.5px) rotate(45deg)"
                           : i === 2
-                          ? "rotate(-45deg) translateY(-9px)"
+                          ? "translateY(-6.5px) rotate(-45deg)"
                           : "scaleX(0)"
                         : "none",
                   }}

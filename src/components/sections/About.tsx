@@ -5,10 +5,10 @@ import { motion, useInView } from "framer-motion";
 import { personalInfo } from "@/lib/data";
 
 const stats = [
-  { value: "6+", label: "Years Experience" },
+  { value: "7+", label: "Years Experience" },
   { value: "15+", label: "Apps Shipped" },
   { value: "80%", label: "Satisfaction Boost" },
-  { value: "40%", label: "Efficiency Gains" },
+  { value: "200K+", label: "Bnbit Downloads" },
 ];
 
 export default function About() {
@@ -89,7 +89,7 @@ export default function About() {
               <span style={{ color: "#f0f0f8", fontWeight: 500 }}>
                 Senior Mobile Engineer
               </span>{" "}
-              with 6+ years of hands-on experience crafting high-quality
+              with 7+ years of hands-on experience crafting high-quality
               applications for iOS, Android, and cross-platform using Flutter.
             </p>
             <p
@@ -106,7 +106,7 @@ export default function About() {
               </span>
               , I specialize in clean architecture, real-time systems, and
               developer experience. I&apos;ve shipped live-streaming platforms,
-              fintech tools, property marketplaces, and open-source packages
+              a creator app with 200K+ downloads, fintech tools, property marketplaces, and open-source packages
               used by developers worldwide.
             </p>
             <p

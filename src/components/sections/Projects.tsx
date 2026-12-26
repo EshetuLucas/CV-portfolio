@@ -114,7 +114,7 @@ function ProjectCard({
           style={{
             position: "relative",
             width: "100%",
-            height: 190,
+            aspectRatio: "1024 / 494",
           }}
         >
           <Image
@@ -155,21 +155,25 @@ function ProjectCard({
           >
             {project.category}
           </span>
-          {project.featured && (
+          {(project.highlight || project.featured) && (
             <span
               style={{
                 fontSize: "0.65rem",
                 padding: "2px 8px",
                 borderRadius: "4px",
-                background: "rgba(139,92,246,0.12)",
-                color: "#8b5cf6",
-                border: "1px solid rgba(139,92,246,0.25)",
+                background: project.highlight
+                  ? "rgba(34,211,238,0.12)"
+                  : "rgba(139,92,246,0.12)",
+                color: project.highlight ? "#22d3ee" : "#8b5cf6",
+                border: project.highlight
+                  ? "1px solid rgba(34,211,238,0.3)"
+                  : "1px solid rgba(139,92,246,0.25)",
                 letterSpacing: "0.06em",
                 textTransform: "uppercase",
                 fontWeight: 600,
               }}
             >
-              Featured
+              {project.highlight ?? "Featured"}
             </span>
           )}
         </div>

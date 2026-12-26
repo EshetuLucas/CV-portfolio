@@ -8,14 +8,14 @@ export const personalInfo = {
   subtitle: "iOS · Android · Flutter",
   tagline: "I build mobile experiences that feel like magic.",
   description:
-    "Senior Mobile Engineer with 6+ years of experience designing, building, and shipping high-quality iOS and Android applications with Flutter. Proven track record leading remote teams and delivering complex products — live streaming, fintech, real estate, and social platforms — on time and within budget. Trained by Google-recognized Flutter & Dart experts, contributor to the widely used Stacked framework.",
+    "Senior Mobile Engineer with 7+ years of experience designing, building, and shipping high-quality iOS and Android applications with Flutter. Proven track record leading remote teams and delivering complex products — live streaming, fintech, real estate, and social platforms — on time and within budget. Trained by Google-recognized Flutter & Dart experts, contributor to the widely used Stacked framework.",
   email: "tekalukas@gmail.com",
   phone: "+971523446883",
   linkedin: "https://linkedin.com/in/eshetu-lukas-83a677192",
   github: "https://github.com/eshetulukas",
   location: "Dubai, UAE · Remote Worldwide",
   availability: "Open to opportunities",
-  yearsOfExperience: 6,
+  yearsOfExperience: 7,
   appsBuilt: "15+",
   satisfactionRate: "80%",
   efficiencyGain: "40%",
@@ -30,7 +30,7 @@ export type Experience = {
   period: string;
   periodShort: string;
   location: string;
-  type: string;
+  type?: string;
   description: string;
   highlights: string[];
   tags: string[];
@@ -57,20 +57,39 @@ export const experiences: Experience[] = [
       "Built Smart Content Recommendations powered by AI personalization",
       "Deployed Notification System for comments, likes, follows, streams, and chats",
       "Integrated Privacy & Security features including blocking, reporting, and moderation",
+      "Shipped customizable chat themes and group chats with topic rooms",
     ],
     tags: ["Flutter", "Dart", "Firebase", "WebRTC", "Stripe", "AI", "GCP"],
+    current: true,
+  },
+  {
+    id: 6,
+    company: "DirUp",
+    role: "Lead Mobile Engineer",
+    period: "August 2026 – Present",
+    periodShort: "2026 – Now",
+    location: "Remote",
+    description:
+      "Leading mobile development of DirUp, a social app for sharing photos, short videos, and stories, with communities, chat, and one-on-one calls — live on Google Play.",
+    highlights: [
+      "Built the full-screen short-video feed, the following feed, and stories",
+      "Developed in-app creation tools: camera capture, photo editing, and video trimming",
+      "Delivered private and group chats with media sharing and one-on-one calls",
+      "Designed and built the DirUp landing page with Next.js and TypeScript",
+    ],
+    tags: ["Flutter", "Dart", "Video", "Real-time", "Next.js"],
     current: true,
   },
   {
     id: 2,
     company: "Bnbit",
     role: "Lead Flutter Engineer",
-    period: "2024 – 2025",
-    periodShort: "2024 – 2025",
+    period: "2023 – 2026",
+    periodShort: "2023 – 2026",
     location: "USA (Remote)",
     type: "Part-time",
     description:
-      "Built Bnbit, a location-first local commerce marketplace connecting consumers with nearby restaurants, markets, shops, and services — live on the App Store and Google Play.",
+      "Built Bnbit, which began as a location-first marketplace for local businesses and has grown into a creator-earnings platform with 200K+ downloads, live on the App Store and Google Play.",
     highlights: [
       "Implemented location-aware discovery with category browsing, business profiles, branches, menus, and product search",
       "Engineered the full marketplace flow: cart, checkout, order tracking, and order history",
@@ -174,6 +193,8 @@ export type Project = {
   image?: string;
   url?: string;
   metrics?: string;
+  /** Standout result, shown as a badge on the card in place of "Featured". */
+  highlight?: string;
 };
 
 export const projects: Project[] = [
@@ -190,6 +211,35 @@ export const projects: Project[] = [
     featured: true,
     category: "Social",
     metrics: "Live Streaming · AI Personalization · Virtual Economy",
+  },
+  {
+    id: 7,
+    name: "Bnbit",
+    description:
+      "Creator platform where fans support creators with stars, unlock exclusive posts, and brands hire them for paid campaigns.",
+    longDescription:
+      "A creator-earnings app with star gifts, locked posts, episodic series, and paid brand campaigns, with earnings paid out from a single wallet.",
+    image: "/projects/bnbit.png",
+    url: "https://play.google.com/store/apps/details?id=com.bnbit.app",
+    tags: ["Flutter", "Firebase", "Payments", "Real-time"],
+    featured: true,
+    highlight: "200K+ downloads",
+    category: "Creator Economy",
+    metrics: "Star Gifts · Locked Content · Brand Campaigns",
+  },
+  {
+    id: 9,
+    name: "DirUp",
+    description:
+      "Social app for sharing photos, short videos, and stories, with communities, group chats, and one-on-one calls.",
+    longDescription:
+      "A social app that brings a short-video feed, stories, an in-app photo and video editor, group chats, and one-on-one calling together in one place.",
+    image: "/projects/dirup.png",
+    url: "https://play.google.com/store/apps/details?id=com.dirup.app",
+    tags: ["Flutter", "Video", "Chat", "Calls"],
+    featured: true,
+    category: "Social",
+    metrics: "Short Video · Stories · Chat & Calls",
   },
   {
     id: 2,
@@ -213,7 +263,7 @@ export const projects: Project[] = [
     longDescription:
       "A complete financial management mobile application with transaction tracking, reporting, and team collaboration features — built solo from planning to deployment.",
     image: "/projects/mekfeya-cashbook.png",
-    url: "https://apps.apple.com/bw/app/mekfeya-merchant/id6747410955",
+    url: "https://play.google.com/store/apps/details?id=com.mekfeya.fintracker",
     tags: ["Flutter", "FinTech", "Firebase", "Material Design"],
     featured: true,
     category: "FinTech",
@@ -232,20 +282,6 @@ export const projects: Project[] = [
     featured: true,
     category: "Healthcare",
     metrics: "Telemedicine · Live Consultations · Booking",
-  },
-  {
-    id: 7,
-    name: "Bnbit",
-    description:
-      "A smart commerce marketplace connecting users with nearby merchants for seamless discovery, ordering, and gifting.",
-    longDescription:
-      "A mobile-first commerce platform focused on local business discovery with location-aware merchant listings, smooth ordering flows, and built-in gifting experiences.",
-    image: "/projects/bnbit.png",
-    url: "https://apps.apple.com/gh/app/bnbit/id6503178378",
-    tags: ["Flutter", "Firebase", "Google Maps", "Real-time"],
-    featured: true,
-    category: "Commerce",
-    metrics: "Business Discovery · Ordering · Gifting",
   },
   {
     id: 4,
