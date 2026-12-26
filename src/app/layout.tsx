@@ -87,14 +87,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${mono.variable}`}>
-      <head>
-        {/* Preconnect for performance */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
+      {/* No <head> here: Netlify inserts a comment into it, and React reports a
+          hydration mismatch when it owns that element. */}
+      <body className="noise">
+        {children}
         {/* Structured data */}
         <script
           type="application/ld+json"
@@ -119,8 +115,7 @@ export default function RootLayout({
             }),
           }}
         />
-      </head>
-      <body className="noise">{children}</body>
+      </body>
     </html>
   );
 }
