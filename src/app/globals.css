@@ -192,3 +192,93 @@ body {
   color: rgba(79, 142, 247, 0.9);
   border: 1px solid rgba(79, 142, 247, 0.2);
 }
+
+/* Sections slide in from the side; that must not widen the page. */
+main {
+  overflow-x: clip;
+}
+
+/* ─── App showcase (3D phones in the hero) ─────────────────────────────────── */
+.showcase {
+  width: min(100%, 520px);
+  margin: 0 auto;
+}
+.showcase-stage {
+  position: relative;
+  height: clamp(380px, 62vh, 580px);
+}
+.showcase-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  transition: opacity 0.6s ease;
+}
+.showcase-stage canvas:active {
+  cursor: grabbing;
+}
+.showcase-glow {
+  position: absolute;
+  inset: 16% 14%;
+  border-radius: 50%;
+  opacity: 0.32;
+  filter: blur(80px);
+  transition: background 0.9s ease;
+}
+.showcase-flat {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 600 / 1316;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 8px solid #14161f;
+  border-radius: 36px;
+}
+.showcase-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.25rem 0.65rem;
+  min-height: 3.2rem;
+  margin-top: 0.5rem;
+  font-size: 0.88rem;
+  color: #9090a8;
+  text-align: center;
+}
+.showcase-caption strong {
+  color: #f0f0f8;
+}
+.showcase-caption a {
+  color: #4f8ef7;
+  text-decoration: none;
+}
+.showcase-caption a:hover {
+  text-decoration: underline;
+}
+.showcase-picker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+.showcase-picker button {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #9090a8;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.showcase-picker button:hover {
+  color: #f0f0f8;
+}
+.showcase-picker button[aria-pressed="true"] {
+  border-color: rgba(79, 142, 247, 0.6);
+  background: rgba(79, 142, 247, 0.16);
+  color: #f0f0f8;
+}

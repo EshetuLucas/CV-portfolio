@@ -323,6 +323,55 @@ export const projects: Project[] = [
   },
 ];
 
+// ─── App showcase ─────────────────────────────────────────────────────────────
+// The phones in the hero. Names match `projects`, which supplies the links.
+// Screens are 600 x 1316 pictures in public/showcase, from each app's own artwork.
+
+export const showcase: { name: string; line: string; color: string; screens: string[] }[] = [
+  {
+    name: "Weloop",
+    line: "Live streams, video loops and chat",
+    color: "#22c55e",
+    screens: ["/showcase/weloop-1.webp", "/showcase/weloop-2.webp", "/showcase/weloop-3.webp"],
+  },
+  {
+    name: "Bnbit",
+    line: "Creators get paid · 200K+ downloads",
+    color: "#6d28ff",
+    screens: ["/showcase/bnbit-1.webp", "/showcase/bnbit-2.webp", "/showcase/bnbit-3.webp"],
+  },
+  {
+    name: "DirUp",
+    line: "Short videos, stories and calls",
+    color: "#2196f3",
+    screens: ["/showcase/dirup-1.webp", "/showcase/dirup-2.webp"],
+  },
+  {
+    name: "Mekfeya CashBook",
+    line: "Sales, cash flow and reports",
+    color: "#3bd600",
+    screens: ["/showcase/mekfeya-1.webp", "/showcase/mekfeya-2.webp"],
+  },
+  {
+    name: "Amakari",
+    line: "See a doctor from your phone",
+    color: "#1673c8",
+    screens: ["/showcase/amakari-1.webp", "/showcase/amakari-2.webp"],
+  },
+  {
+    name: "Delivery Dudes",
+    line: "Dispatch and tracking for drivers",
+    color: "#f5a524",
+    screens: ["/showcase/delivery-1.webp", "/showcase/delivery-2.webp"],
+  },
+  {
+    name: "Jamm",
+    line: "Live entertainment and artist booking",
+    color: "#7c3aed",
+    screens: ["/showcase/jamm-1.webp"],
+  },
+];
+
 // ─── Skills ───────────────────────────────────────────────────────────────────
 
 export type SkillCategory = {

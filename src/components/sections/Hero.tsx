@@ -5,20 +5,30 @@
  * - Animated name reveal
  * - Interactive 3D particle field background (lazy loaded)
  * - Cursor-reactive gradient glow
+ * - 3D phones showing the apps
  * - Floating tech badge pills
  * - CTA buttons with hover effects
  */
 
-import { useRef } from "react";
 import dynamic from "next/dynamic";
-import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { personalInfo, topSkills } from "@/lib/data";
 
 // Lazy load Three.js canvas — keeps initial bundle lean
 const ParticleField = dynamic(
-  () => import("@/components/three/ParticleField"),
+  async () => {
+    // The particles are decoration: without WebGL, leave them out.
+    const gl = document.createElement("canvas").getContext("webgl2");
+    if (!gl) return () => null;
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return (await import("@/components/three/ParticleField")).default;
+  },
   { ssr: false }
+);
+
+const AppShowcase = dynamic(
+  () => import("@/components/showcase/AppShowcase"),
+  { ssr: false, loading: () => <div className="showcase-stage" /> }
 );
 
 // ─── Animation variants ───────────────────────────────────────────────────────
@@ -29,19 +39,8 @@ const fadeUp = (delay = 0) => ({
 });
 
 export default function Hero() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-  const phoneY = useTransform(scrollYProgress, [0, 1], [0, -120]);
-  const phoneRotate = useTransform(scrollYProgress, [0, 1], [0, -8]);
-  const phoneScale = useTransform(scrollYProgress, [0, 0.5], [1, 0.92]);
-
   return (
     <section
-      ref={sectionRef}
       id="home"
       style={{
         position: "relative",
@@ -335,63 +334,14 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Right: phone mockup with scroll parallax + hover tilt */}
+        {/* Right: the apps, running on 3D phones */}
         <motion.div
-          initial={{ opacity: 0, x: 80, scale: 0.85 }}
-          animate={{ opacity: 1, x: 0, scale: 1 }}
-          transition={{ delay: 2.6, duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-          className="hidden md:flex"
-          style={{
-            flex: "0 0 auto",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            position: "relative",
-            perspective: "1000px",
-          }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2.4, duration: 0.8 }}
+          className="w-full md:w-[46%] md:shrink-0"
         >
-          <motion.div
-            style={{
-              position: "relative",
-              width: 500,
-              height: 620,
-              y: phoneY,
-              rotate: phoneRotate,
-              scale: phoneScale,
-            }}
-          >
-            {/* Soft glow disc behind the portrait */}
-            <div
-              aria-hidden
-              style={{
-                position: "absolute",
-                inset: "6% 6% 12%",
-                borderRadius: "50%",
-                background:
-                  "radial-gradient(circle, rgba(79,142,247,0.20) 0%, rgba(139,92,246,0.10) 42%, transparent 72%)",
-                filter: "blur(34px)",
-                pointerEvents: "none",
-              }}
-            />
-            <motion.div
-              animate={{ y: [0, -14, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              style={{ position: "relative", width: "100%", height: "100%" }}
-            >
-              <Image
-                src="/hero-photo-cutout.png"
-                alt="Eshetu Lukas — Senior Mobile Engineer"
-                fill
-                sizes="500px"
-                style={{
-                  objectFit: "contain",
-                  objectPosition: "center bottom",
-                  filter: "drop-shadow(0 24px 50px rgba(0,0,0,0.55))",
-                }}
-                priority
-              />
-            </motion.div>
-          </motion.div>
+          <AppShowcase />
         </motion.div>
       </div>
 
@@ -400,12 +350,12 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 3.5, duration: 1 }}
+        className="hidden xl:flex"
         style={{
           position: "absolute",
           bottom: "2.5rem",
           left: "50%",
           transform: "translateX(-50%)",
-          display: "flex",
           flexDirection: "column",
           alignItems: "center",
           gap: "0.5rem",
